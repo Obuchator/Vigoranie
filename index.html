@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Тест: Профессиональное выгорание</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a2a3a 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .test-container {
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 48px 32px 48px 32px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .header {
+            background: #922B21;
+            color: white;
+            padding: 28px 24px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .badge {
+            background: #F5B041;
+            display: inline-block;
+            border-radius: 40px;
+            padding: 5px 14px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #2d2f36;
+            margin-top: 12px;
+        }
+
+        .quiz-body {
+            padding: 28px 24px 32px;
+        }
+
+        .progress-area {
+            margin-bottom: 28px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #922B21;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            background: #e9ecef;
+            border-radius: 30px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #E67E22;
+            width: 0%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.25s ease;
+        }
+
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 28px;
+            color: #1e2a36;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .option {
+            background: #fef9f0;
+            border: 1.5px solid #f0cfb0;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #fff2e0;
+            border-color: #E67E22;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #b95f1a;
+            border-radius: 50%;
+            margin: 0;
+            cursor: pointer;
+            background: white;
+        }
+
+        input[type="radio"]:checked {
+            background: #922B21;
+            border-color: #922B21;
+            box-shadow: inset 0 0 0 4px white;
+        }
+
+        .option label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2c3e2f;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .feedback-card {
+            background: #fef2e8;
+            border-left: 6px solid #E67E22;
+            padding: 18px 20px;
+            border-radius: 24px;
+            margin: 10px 0 24px 0;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            color: #4a2a1a;
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .next-btn {
+            background: #922B21;
+            width: 100%;
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .next-btn:active {
+            transform: scale(0.97);
+        }
+
+        .next-btn.disabled {
+            background: #bcafa2;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-box {
+            background: #fef5ea;
+            border-radius: 36px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .score-circle {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: #922B21;
+            color: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .competence-breakdown {
+            text-align: left;
+            background: white;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 20px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        button.restart {
+            background: #E67E22;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 12px;
+            cursor: pointer;
+            color: white;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 16px;
+            color: #6c5b4b;
+            border-top: 1px solid #f0ddcc;
+        }
+
+        @media (max-width: 550px) {
+            .quiz-body {
+                padding: 20px 18px 28px;
+            }
+            .question-text {
+                font-size: 1.3rem;
+            }
+            .option {
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container" id="app">
+    <div class="header">
+        <h1>🔥 Тест на выгорание</h1>
+        <p>Оценка профессионального выгорания (Maslach)</p>
+        <div class="badge">📋 перед антистресс-тренингом</div>
+    </div>
+    <div class="quiz-body" id="quizBody"></div>
+</div>
+
+<script>
+    // ========= ВОПРОСЫ ТЕСТА ==========
+    // компоненты: exhaustion (истощение), cynicism (цинизм/деперсонализация), inefficacy (редукция достижений)
+    const QUESTIONS = [
+        {
+            text: "Я чувствую себя эмоционально опустошённым(ой) в конце рабочего дня.",
+            component: "exhaustion",
+            feedback1_2: "🟢 Низкий риск. У вас хороший эмоциональный запас — это отлично. Продолжайте следить за балансом.",
+            feedback3: "🟡 Умеренный риск. Иногда вы истощаетесь. Обратите внимание на восстановление в течение дня.",
+            feedback4_5: "🔴 Высокий риск истощения. Это ключевой симптом выгорания. Тренинг поможет найти ресурсы."
+        },
+        {
+            text: "Мне трудно искренне сопереживать коллегам или клиентам — я отвечаю «на автомате», без души.",
+            component: "cynicism",
+            feedback1_2: "🟢 Низкий уровень цинизма. Вы сохраняете эмпатию — важный защитный фактор.",
+            feedback3: "🟡 Появляются признаки эмоциональной отстранённости. Стоит разобраться в причинах.",
+            feedback4_5: "🔴 Выраженная деперсонализация. Вы защищаетесь через холодность. Тренинг даст техники для возвращения контакта."
+        },
+        {
+            text: "Я сомневаюсь в ценности и значимости того, что я делаю на работе.",
+            component: "inefficacy",
+            feedback1_2: "🟢 Низкий риск. Вы видите смысл в своей работе — хорошая база.",
+            feedback3: "🟡 Периодические сомнения в значимости. Важно укреплять внутренние критерии успеха.",
+            feedback4_5: "🔴 Сильное обесценивание своего труда. Это снижает мотивацию. Тренинг поможет вернуть чувство эффективности."
+        },
+        {
+            text: "Утром мне тяжело заставить себя идти на работу, даже если я выспался(лась).",
+            component: "exhaustion",
+            feedback1_2: "🟢 Низкий риск. У вас нет утреннего сопротивления работе.",
+            feedback3: "🟡 Иногда возникает внутреннее сопротивление — ранний признак усталости.",
+            feedback4_5: "🔴 Выраженное утреннее истощение. Телу и психике нужна помощь: режим, границы, отдых."
+        },
+        {
+            text: "Я стал(а) более раздражительным(ой) и резким(ой) с окружающими, чем раньше.",
+            component: "cynicism",
+            feedback1_2: "🟢 Низкий уровень раздражительности. Вы сохраняете самообладание.",
+            feedback3: "🟡 Заметна повышенная раздражительность — сигнал накопленного стресса.",
+            feedback4_5: "🔴 Частая резкость и вспышки. Это проявление деперсонализации. Тренинг по выгоранию включает эмоциональную саморегуляцию."
+        },
+        {
+            text: "Мне кажется, что мои достижения на работе остаются незамеченными или обесцененными.",
+            component: "inefficacy",
+            feedback1_2: "🟢 Вы чувствуете признание — это защищает от выгорания.",
+            feedback3: "🟡 Иногда не хватает обратной связи. Стоит научиться замечать свои успехи самому.",
+            feedback4_5: "🔴 Острое переживание несправедливости и обесценивания. Это сильно бьёт по самооценке. Тренинг включает восстановление чувства компетентности."
+        },
+        {
+            text: "Я испытываю хроническую усталость, которая не проходит даже после выходных или отпуска.",
+            component: "exhaustion",
+            feedback1_2: "🟢 Отдых восстанавливает силы — хороший признак.",
+            feedback3: "🟡 Усталость иногда затягивается. Возможно, нужен более качественный отдых.",
+            feedback4_5: "🔴 Хроническое истощение — маркер развившегося выгорания. Необходимы меры на уровне организации и привычек."
+        },
+        {
+            text: "Я цинично или с сарказмом отношусь к тому, что раньше вызывало у меня энтузиазм.",
+            component: "cynicism",
+            feedback1_2: "🟢 Вы сохранили вовлечённость и интерес.",
+            feedback3: "🟡 Появляется цинизм как защита. Полезно вернуть смыслы через рефлексию.",
+            feedback4_5: "🔴 Сильный цинизм и потеря энтузиазма. Ключевой признак выгорания. Тренинг поможет пересобрать отношение к работе."
+        },
+        {
+            text: "Я делаю свою работу механически, без вовлечённости и интереса.",
+            component: "inefficacy",
+            feedback1_2: "🟢 Вы работаете осознанно, с интересом.",
+            feedback3: "🟡 Иногда работаете «на автопилоте» — стоит искать новые вызовы.",
+            feedback4_5: "🔴 Автоматизм и потеря вовлечённости. Это снижает качество жизни. На тренинге разберём приёмы для возвращения потока."
+        },
+        {
+            text: "Мне кажется, что я стал(а) менее эффективным(ой) и компетентным(ой) в своей профессии.",
+            component: "inefficacy",
+            feedback1_2: "🟢 Вы верите в свою компетентность — важный ресурс.",
+            feedback3: "🟡 Иногда сомневаетесь в своей эффективности. Обратная связь и маленькие победы помогут.",
+            feedback4_5: "🔴 Серьёзная редукция профессиональных достижений. Тренинг включает упражнения на восстановление самоценности."
+        }
+    ];
+
+    let answers = [];       // массив из 10 ответов (1-5)
+    let currentIndex = 0;
+    let testCompleted = false;
+    let selectedValue = null;
+    const quizBody = document.getElementById('quizBody');
+
+    function saveCurrentAnswer(val) {
+        if (val >= 1 && val <= 5) {
+            answers[currentIndex] = val;
+        }
+    }
+
+    // Получить текст обратной связи по вопросу и баллу
+    function getFeedbackText(question, score) {
+        if (score <= 2) return question.feedback1_2;
+        if (score === 3) return question.feedback3;
+        return question.feedback4_5;
+    }
+
+    function renderQuestion() {
+        if (testCompleted) {
+            renderResult();
+            return;
+        }
+
+        const q = QUESTIONS[currentIndex];
+        const currentAnswer = answers[currentIndex];
+        selectedValue = currentAnswer !== undefined ? currentAnswer : null;
+
+        let optionsHtml = '';
+        const scaleLabels = ['1 — никогда', '2 — редко', '3 — иногда', '4 — часто', '5 — постоянно'];
+        for (let i = 1; i <= 5; i++) {
+            const checkedAttr = (selectedValue === i) ? 'checked' : '';
+            optionsHtml += `
+                <div class="option" data-val="${i}">
+                    <input type="radio" name="burnout" value="${i}" id="opt_${i}" ${checkedAttr}>
+                    <label for="opt_${i}">${i} — ${scaleLabels[i-1]}</label>
+                </div>
+            `;
+        }
+
+        const progressPercent = ((currentIndex) / QUESTIONS.length) * 100;
+
+        let feedbackHtml = '';
+        if (answers[currentIndex] !== undefined) {
+            const score = answers[currentIndex];
+            const fbText = getFeedbackText(q, score);
+            feedbackHtml = `
+                <div class="feedback-card">
+                    <div class="feedback-title"><span>📋</span> Обратная связь по вашему ответу</div>
+                    <div>${fbText}</div>
+                </div>
+            `;
+        }
+
+        const nextBtnText = (currentIndex === QUESTIONS.length - 1) ? '📊 Узнать результат' : '➡️ Дальше';
+
+        const html = `
+            <div class="progress-area">
+                <div class="progress-text">
+                    <span>Вопрос ${currentIndex+1} из ${QUESTIONS.length}</span>
+                    <span>${Math.round(progressPercent)}%</span>
+                </div>
+                <div class="progress-bar-bg"><div class="progress-fill" style="width: ${progressPercent}%;"></div></div>
+            </div>
+            <div class="question-text">${q.text}</div>
+            <div class="options-list" id="optionsList">
+                ${optionsHtml}
+            </div>
+            ${feedbackHtml}
+            <button class="next-btn ${answers[currentIndex] !== undefined ? '' : 'disabled'}" id="nextBtn">${nextBtnText}</button>
+        `;
+
+        quizBody.innerHTML = html;
+
+        // Обработка кликов по вариантам
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', (e) => {
+                const val = parseInt(opt.getAttribute('data-val'), 10);
+                saveCurrentAnswer(val);
+                renderQuestion();
+            });
+        });
+
+        // Кнопка "далее"
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (answers[currentIndex] === undefined) return;
+                if (currentIndex === QUESTIONS.length - 1) {
+                    testCompleted = true;
+                    renderResult();
+                } else {
+                    currentIndex++;
+                    renderQuestion();
+                }
+            });
+        }
+
+        // Обработка прямого выбора radio
+        const radios = document.querySelectorAll('input[name="burnout"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const val = parseInt(e.target.value, 10);
+                saveCurrentAnswer(val);
+                renderQuestion();
+            });
+        });
+    }
+
+    // Подсчёт итогов
+    function computeResults() {
+        let scores = {
+            exhaustion: 0,
+            cynicism: 0,
+            inefficacy: 0
+        };
+        let counts = {
+            exhaustion: 0,
+            cynicism: 0,
+            inefficacy: 0
+        };
+
+        for (let i = 0; i < QUESTIONS.length; i++) {
+            const comp = QUESTIONS[i].component;
+            const ans = answers[i] !== undefined ? answers[i] : 1;
+            scores[comp] += ans;
+            counts[comp] += 1;
+        }
+
+        const totalScore = answers.reduce((sum, val) => sum + (val !== undefined ? val : 1), 0);
+        
+        // средние по компонентам
+        const exhaustionAvg = (scores.exhaustion / counts.exhaustion).toFixed(1);
+        const cynicismAvg = (scores.cynicism / counts.cynicism).toFixed(1);
+        const inefficacyAvg = (scores.inefficacy / counts.inefficacy).toFixed(1);
+        
+        let level = '';
+        let levelColor = '';
+        if (totalScore <= 20) {
+            level = '🟢 Низкий уровень выгорания';
+            levelColor = 'green';
+        } else if (totalScore <= 30) {
+            level = '🟡 Средний уровень — первые признаки';
+        } else if (totalScore <= 40) {
+            level = '🟠 Высокий уровень — выгорание сформировалось';
+        } else {
+            level = '🔴 Критический уровень — сильное выгорание';
+        }
+        
+        return { totalScore, exhaustionAvg, cynicismAvg, inefficacyAvg, level };
+    }
+
+    function renderResult() {
+        const res = computeResults();
+        
+        let recommendation = '';
+        if (res.totalScore <= 20) recommendation = 'Вы в хорошем ресурсном состоянии. Тренинг будет полезен для профилактики.';
+        else if (res.totalScore <= 30) recommendation = 'Есть риск прогрессирования. Тренинг рекомендован для остановки развития выгорания.';
+        else if (res.totalScore <= 40) recommendation = 'Нужны срочные меры: тренинг + возможная корректировка нагрузки или отдыха.';
+        else recommendation = 'Критический уровень. Рекомендуется индивидуальная работа с психологом и пересмотр рабочей среды.';
+        
+        const breakdown = `
+            <div class="competence-breakdown">
+                <p>🔥 <strong>Эмоциональное истощение</strong> (вопросы 1,4,7): ${res.exhaustionAvg}/5</p>
+                <p>💔 <strong>Цинизм / деперсонализация</strong> (вопросы 2,5,8): ${res.cynicismAvg}/5</p>
+                <p>📉 <strong>Редукция достижений</strong> (вопросы 3,6,9,10): ${res.inefficacyAvg}/5</p>
+                <hr style="margin: 12px 0;">
+                <p>🔍 <strong>Что означает каждый компонент?</strong><br>
+                • <strong>Истощение</strong> — усталость, нехватка энергии.<br>
+                • <strong>Цинизм</strong> — безразличие, раздражение к людям и работе.<br>
+                • <strong>Снижение эффективности</strong> — ощущение, что работаешь хуже.</p>
+            </div>
+        `;
+        
+        const html = `
+            <div class="result-box">
+                <h3>📊 Ваш уровень выгорания</h3>
+                <div class="score-circle">${res.totalScore}</div>
+                <p>из 50 возможных баллов</p>
+                <p style="background:#fce9db; padding:12px; border-radius:28px; font-weight:bold;">${res.level}</p>
+                <p>💡 ${recommendation}</p>
+                ${breakdown}
+                <button class="restart" id="restartBtn">🔄 Пройти заново</button>
+            </div>
+            <footer>Тест основан на модели выгорания К. Маслач. Перед тренингом зафиксируйте самый высокий компонент — это зона роста.</footer>
+        `;
+        
+        quizBody.innerHTML = html;
+        document.getElementById('restartBtn')?.addEventListener('click', () => {
+            answers = [];
+            currentIndex = 0;
+            testCompleted = false;
+            selectedValue = null;
+            renderQuestion();
+        });
+    }
+
+    renderQuestion();
+</script>
+</body>
+</html>
